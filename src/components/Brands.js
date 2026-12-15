@@ -9,7 +9,7 @@ function Plate({ b }) {
   return (
     <div className="flex h-14 shrink-0 items-center gap-sm rounded-full border border-outline bg-surface-container/60 px-lg text-on-surface-muted transition-colors duration-300 hover:border-primary/60 hover:text-primary">
       {b.logo
-        ? <Image src={b.logo} alt={b.name || ""} width={140} height={40} className="h-7 w-auto max-w-[140px] object-contain" />
+        ? <Image src={b.logo} alt={b.name || ""} width={160} height={48} className="h-8 w-auto max-w-[160px] object-contain" />
         : <>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{SHAPES[b.shape] || SHAPES.circle}</svg>
             {b.name && <span className="whitespace-nowrap font-mono text-mono-sm uppercase">{b.name}</span>}

@@ -13,7 +13,7 @@ export const SITE = {
   ogImage: "/og.jpg",
   title: "Mohamed Omar Mohsen — Graphic Designer for Social Campaigns | Saudi Market",
   description: "Mohamed Omar Mohsen is a graphic designer creating social media campaigns and visual series for clinics, real estate, hospitality and media brands in the Saudi market. 55+ projects, 1,000+ designs delivered.",
-  keywords: ["Mohamed Omar", "Mohamed Mohsen", "graphic designer", "social media designer", "social campaign design", "Saudi Arabia graphic designer", "clinic social media design", "real estate design", "Hajj and Umrah design", "brand designer", "Egyptian graphic designer"],
+  keywords: ["Mohamed Omar Mohsen", "Mohamed Mohsen", "graphic designer", "social media designer", "social campaign design", "Saudi Arabia graphic designer", "clinic social media design", "real estate design", "Hajj and Umrah design", "brand designer", "Egyptian graphic designer"],
   knowsAbout: ["Graphic design", "Social media campaigns", "Brand visuals", "Healthcare marketing design", "Real estate design", "Hospitality design"],
 };
 
@@ -64,14 +64,16 @@ export const STATS = [
 
 // shape: circle | square | triangle | diamond | ring | pill | grid  (placeholder mark; used only when there is no `logo`)
 // each brand: a `logo` image (optional) and/or a `name`
+import COUNTS from "./project-counts.json";
+
 export const BRANDS = {
   label: "BRANDS I'VE WORKED WITH",
   text: "Clinics, real estate, pilgrimage services, media production and more.",
-  items: ["circle", "square", "triangle", "diamond", "ring", "pill", "grid"].map((shape) => ({ shape, name: "Client logo", logo: "" })),
+  // logos: public/brands/1.webp ... N.webp (count written by scripts/convert-projects.mjs); with no logos the strip is hidden
+  items: Array.from({ length: COUNTS._brands ?? 0 }, (_, i) => ({ name: "Client logo", logo: `/brands/${i + 1}.webp` })),
 };
 
 // number of images per folder (public/projects/<dir>/1.webp ... N.webp) — written automatically by scripts/convert-projects.mjs
-import COUNTS from "./project-counts.json";
 
 export const WORK = {
   title: "Selected work",
@@ -88,24 +90,23 @@ export const WORK = {
     { id: "health", label: "Health & clinics" },
     { id: "property", label: "Real estate" },
     { id: "hajj", label: "Hajj & Umrah" },
-    { id: "shipping", label: "Shipping" },
     { id: "home", label: "Home services" },
+    { id: "media", label: "Media & events" },
   ],
-  // dir = folder inside public/projects  ·  count = number of images in it  ·  tone: pearl | media | belong | smile | pilgrimage | steps | soft
+  // dir = folder inside public/projects (1..11, set by scripts/convert-projects.mjs)  ·  count = number of images in it
   // span: 2 = wide card in the "All" view (desktop).  Optional: images: [{src, alt}] to override the automatic list.
   items: [
-    { id: "pearl", dir: "1", title: "Pearl & blush", sector: "Cosmetic clinics", cat: "beauty", tone: "pearl", span: 2 },
-    { id: "smile", dir: "2", title: "A brighter smile", sector: "Dental care", cat: "dental", tone: "smile", span: 1 },
-    { id: "soft", dir: "3", title: "Soft focus", sector: "Beauty & skincare", cat: "beauty", tone: "soft", span: 1 },
-    { id: "steps", dir: "4", title: "Steps forward", sector: "Orthopedics & rehabilitation", cat: "health", tone: "steps", span: 1 },
-    { id: "belong", dir: "5", title: "A place to belong", sector: "Real estate", cat: "property", tone: "belong", span: 1 },
-    { id: "pilgrimage", dir: "6", title: "The pilgrimage series", sector: "Hajj & Umrah", cat: "hajj", tone: "pilgrimage", span: 1 },
-    { id: "move", dir: "7", title: "On the move", sector: "Shipping & logistics", cat: "shipping", tone: "media", span: 2 },
-    { id: "faith", dir: "8", title: "Journey of faith", sector: "Hajj & Umrah", cat: "hajj", tone: "belong", span: 1 },
-    { id: "cool", dir: "9", title: "Cool comfort", sector: "Air conditioning", cat: "home", tone: "smile", span: 1 },
-    { id: "heartbeat", dir: "10", title: "Little heartbeat", sector: "Pregnancy care", cat: "health", tone: "pearl", span: 1 },
-    { id: "her", dir: "11", title: "Her wellbeing", sector: "Women's clinics", cat: "health", tone: "soft", span: 2 },
-    { id: "fix", dir: "12", title: "Fix it right", sector: "Home repair & maintenance", cat: "home", tone: "steps", span: 1 },
+    { id: "delta", dir: "1", title: "Delta physiotherapy", sector: "Physical therapy", cat: "health", tone: "steps", span: 2 },
+    { id: "bety", dir: "2", title: "Bety Fix", sector: "Home repair app", cat: "home", tone: "media", span: 1 },
+    { id: "national", dir: "3", title: "National Day 96", sector: "Saudi National Day", cat: "media", tone: "pilgrimage", span: 1 },
+    { id: "future", dir: "4", title: "House of the Future", sector: "Real estate", cat: "property", tone: "belong", span: 1 },
+    { id: "bariqa", dir: "5", title: "Bariqa Media", sector: "Media production", cat: "media", tone: "soft", span: 1 },
+    { id: "arqi", dir: "6", title: "Arqi Real Estate", sector: "Real estate", cat: "property", tone: "smile", span: 2 },
+    { id: "marycare", dir: "7", title: "Mary Care", sector: "Pregnancy & delivery", cat: "health", tone: "pearl", span: 1 },
+    { id: "ghair", dir: "8", title: "Women's health center", sector: "Pregnancy & delivery", cat: "health", tone: "soft", span: 1 },
+    { id: "shiar-beauty", dir: "9", title: "Shiar skin & beauty", sector: "Cosmetic clinic", cat: "beauty", tone: "pearl", span: 1 },
+    { id: "shiar-dental", dir: "10", title: "Shiar dental", sector: "Dental care", cat: "dental", tone: "smile", span: 1 },
+    { id: "mazya", dir: "11", title: "Mazya pilgrim services", sector: "Hajj & Umrah", cat: "hajj", tone: "belong", span: 2 },
   ].map((x) => ({ ...x, count: COUNTS[x.dir] ?? 0 })),
 };
 
