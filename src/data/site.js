@@ -96,12 +96,12 @@ export const WORK = {
   // dir = folder inside public/projects (1..11, set by scripts/convert-projects.mjs)  ·  count = number of images in it
   // span: 2 = wide card in the "All" view (desktop).  Optional: images: [{src, alt}] to override the automatic list.
   items: [
-    { id: "delta", dir: "1", title: "Delta physiotherapy", sector: "Physical therapy", cat: "health", tone: "steps", span: 2 },
+    { id: "arqi", dir: "6", title: "Arqi Real Estate", sector: "Real estate", cat: "property", tone: "smile", span: 2 },
     { id: "bety", dir: "2", title: "Bety Fix", sector: "Home repair app", cat: "home", tone: "media", span: 1 },
     { id: "national", dir: "3", title: "National Day 96", sector: "Saudi National Day", cat: "media", tone: "pilgrimage", span: 1 },
     { id: "future", dir: "4", title: "House of the Future", sector: "Real estate", cat: "property", tone: "belong", span: 1 },
     { id: "bariqa", dir: "5", title: "Bariqa Media", sector: "Media production", cat: "media", tone: "soft", span: 1 },
-    { id: "arqi", dir: "6", title: "Arqi Real Estate", sector: "Real estate", cat: "property", tone: "smile", span: 2 },
+    { id: "delta", dir: "1", title: "Delta physiotherapy", sector: "Physical therapy", cat: "health", tone: "steps", span: 2 },
     { id: "marycare", dir: "7", title: "Mary Care", sector: "Pregnancy & delivery", cat: "health", tone: "pearl", span: 1 },
     { id: "ghair", dir: "8", title: "Women's health center", sector: "Pregnancy & delivery", cat: "health", tone: "soft", span: 1 },
     { id: "shiar-beauty", dir: "9", title: "Shiar skin & beauty", sector: "Cosmetic clinic", cat: "beauty", tone: "pearl", span: 1 },
