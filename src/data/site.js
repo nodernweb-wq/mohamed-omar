@@ -4,7 +4,7 @@
 //  in src/lib/content.js). Images: set `src` to "/images/xxx.webp" or a CDN URL.
 // ============================================================================
 export const SITE = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: "https://mohamed-omar-designer.vercel.app/",
   name: "Mohamed Omar Mohsen",
   shortName: "Mohamed Mohsen",
   role: "Graphic Designer",
